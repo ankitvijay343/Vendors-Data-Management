@@ -1,5 +1,5 @@
 export const getEmployeeByPsid = async (psid) => {
-  const response = await fetch(`http://localhost:8080/employees/${psid}`);
+  const response = await fetch(`http://localhost:8081/employees/${psid}`);
   if (response.ok) {
     return response.json();
   }
@@ -8,7 +8,7 @@ export const getEmployeeByPsid = async (psid) => {
 
 export const getEmployeeCandidateByPsid = async (psid) => {
   const response = await fetch(
-    `http://localhost:8080/employees/api/employee-candidates/${psid}`
+    `http://localhost:8081/employees/api/employee-candidates/${psid}`
   );
   if (response.ok) {
     return response.json();
@@ -18,7 +18,7 @@ export const getEmployeeCandidateByPsid = async (psid) => {
 
 export const getCandidateByPhoneNumber = async (phoneNumber) => {
   const response = await fetch(
-    `http://localhost:8080/candidates/phoneNumber/${phoneNumber}`
+    `http://localhost:8081/candidates/phoneNumber/${phoneNumber}`
   );
   if (response.ok) {
     return response.json();
@@ -28,7 +28,7 @@ export const getCandidateByPhoneNumber = async (phoneNumber) => {
 
 export const getEmployeeCandidateByCandidateId = async (candidateId) => {
   const response = await fetch(
-    `http://localhost:8080/candidates/api/employee-candidates/${candidateId}`
+    `http://localhost:8081/candidates/api/employee-candidates/${candidateId}`
   );
   if (response.ok) {
     return response.json();
@@ -37,7 +37,7 @@ export const getEmployeeCandidateByCandidateId = async (candidateId) => {
 };
 
 export const getAllEmployees = async (psid) => {
-  const response = await fetch(`http://localhost:8080/employees`);
+  const response = await fetch(`http://localhost:8081/employees`);
   if (response.ok) {
     return response.json();
   }
@@ -45,7 +45,7 @@ export const getAllEmployees = async (psid) => {
 };
 
 export const getCToolStatuses = async () => {
-  const response = await fetch(`http://localhost:8080/OnboardingStatuses`);
+  const response = await fetch(`http://localhost:8081/OnboardingStatuses`);
   if (response.ok) {
     return response.json();
   }
@@ -53,7 +53,7 @@ export const getCToolStatuses = async () => {
 };
 
 export const getBgvStatuses = async () => {
-  const response = await fetch(`http://localhost:8080/Bgvs`);
+  const response = await fetch(`http://localhost:8081/Bgvs`);
   if (response.ok) {
     return response.json();
   }
@@ -61,7 +61,7 @@ export const getBgvStatuses = async () => {
 };
 
 export const getAllCandidates = async (psid) => {
-  const response = await fetch(`http://localhost:8080/candidates`);
+  const response = await fetch(`http://localhost:8081/candidates`);
   if (response.ok) {
     return response.json();
   }
@@ -70,7 +70,7 @@ export const getAllCandidates = async (psid) => {
 
 export const getCandidateById = async (phoneNumber) => {
   const response = await fetch(
-    `http://localhost:8080/candidates/${phoneNumber}`
+    `http://localhost:8081/candidates/${phoneNumber}`
   );
   if (response.ok) {
     return response.json();
@@ -79,7 +79,7 @@ export const getCandidateById = async (phoneNumber) => {
 };
 
 // export const getVendorById = async(vendorId) =>{
-//   const response = await fetch(`http://localhost:8080/vendors/${vendorId}`);
+//   const response = await fetch(`http://localhost:8081/vendors/${vendorId}`);
 //   if(response.ok){
 //     return response.json();
 //   }
@@ -87,7 +87,7 @@ export const getCandidateById = async (phoneNumber) => {
 // }
 
 export const getVendorById = async (vendorId) => {
-  const response = await fetch(`http://localhost:8080/vendors/${vendorId}`);
+  const response = await fetch(`http://localhost:8081/vendors/${vendorId}`);
   if (response.ok) {
     const data = await response.json();
     console.log("API Response:", data); // Log the response
@@ -97,7 +97,7 @@ export const getVendorById = async (vendorId) => {
 };
 
 export const getAllVendors = async () => {
-  const response = await fetch(`http://localhost:8080/vendors`);
+  const response = await fetch(`http://localhost:8081/vendors`);
   if (response.ok) {
     return response.json();
   }
@@ -106,7 +106,7 @@ export const getAllVendors = async () => {
 
 export const getVendorCandidateById = async (phoneNumber) => {
   const response = await fetch(
-    `http://localhost:8080/vendors/vendor-candidates/${phoneNumber}`
+    `http://localhost:8081/vendors/vendor-candidates/${phoneNumber}`
   );
   if (response.ok) {
     return response.json();
@@ -116,7 +116,7 @@ export const getVendorCandidateById = async (phoneNumber) => {
 
 export const getAllVendorCandidates = async () => {
   const response = await fetch(
-    `http://localhost:8080/vendors/vendor-candidates`
+    `http://localhost:8081/vendors/vendor-candidates`
   );
   if (response.ok) {
     return response.json();
@@ -126,7 +126,7 @@ export const getAllVendorCandidates = async () => {
 
 export const createVendorCandidates = async (data) => {
   const response = await fetch(
-    `http://localhost:8080/vendors/vendor-candidates/create`,
+    `http://localhost:8081/vendors/vendor-candidates/create`,
     {
       method: "POST",
       headers: {
@@ -143,7 +143,7 @@ export const createVendorCandidates = async (data) => {
 
 export const getSelectionDetailsByPsId = async (psid) => {
   const response = await fetch(
-    `http://localhost:8080/selection-details/psid/${psid}`
+    `http://localhost:8081/selection-details/psid/${psid}`
   );
   if (response.ok) {
     return response.json();
@@ -153,7 +153,7 @@ export const getSelectionDetailsByPsId = async (psid) => {
 
 export const getSelectionDetailsByCandidateId = async (phoneNumber) => {
   const response = await fetch(
-    `http://localhost:8080/selection-details/candidateId/${phoneNumber}`
+    `http://localhost:8081/selection-details/candidateId/${phoneNumber}`
   );
   if (response.ok) {
     return response.json();
@@ -163,7 +163,7 @@ export const getSelectionDetailsByCandidateId = async (phoneNumber) => {
 
 export const getSelectionDetailsByVendorCandidateId = async (phoneNumber) => {
   const response = await fetch(
-    `http://localhost:8080/selection-details/vendorCandidateId/${phoneNumber}`
+    `http://localhost:8081/selection-details/vendorCandidateId/${phoneNumber}`
   );
   if (response.ok) {
     return response.json();
@@ -173,7 +173,7 @@ export const getSelectionDetailsByVendorCandidateId = async (phoneNumber) => {
 
 export const getTaggingDetailsByPsId = async (psId) => {
   const response = await fetch(
-    `http://localhost:8080/api/tagging-details/psid/${psId}`
+    `http://localhost:8081/api/tagging-details/psid/${psId}`
   );
   if (response.ok) {
     return await response.json();
@@ -183,7 +183,7 @@ export const getTaggingDetailsByPsId = async (psId) => {
 
 export const getTaggingDetailsByCandidateId = async (phoneNumber) => {
   const response = await fetch(
-    `http://localhost:8080/api/tagging-details/candidate/${phoneNumber}`
+    `http://localhost:8081/api/tagging-details/candidate/${phoneNumber}`
   );
   if (response.ok) {
     return await response.json();
@@ -193,7 +193,7 @@ export const getTaggingDetailsByCandidateId = async (phoneNumber) => {
 
 export const getTaggingDetailsByVendorCandidateId = async (phoneNumber) => {
   const response = await fetch(
-    `http://localhost:8080/api/tagging-details/vendor/${phoneNumber}`
+    `http://localhost:8081/api/tagging-details/vendor/${phoneNumber}`
   );
   if (response.ok) {
     return await response.json();
@@ -203,7 +203,7 @@ export const getTaggingDetailsByVendorCandidateId = async (phoneNumber) => {
 
 export const updateTaggingDetailsByPsId = async (psId, data) => {
   const response = await fetch(
-    `http://localhost:8080/api/tagging-details/psid/${psId}`,
+    `http://localhost:8081/api/tagging-details/psid/${psId}`,
     {
       method: "PUT",
       headers: {
@@ -220,7 +220,7 @@ export const updateTaggingDetailsByPsId = async (psId, data) => {
 
 export const updateTaggingDetailsByCandidateId = async (phoneNumber, data) => {
   const response = await fetch(
-    `http://localhost:8080/api/tagging-details/candidate/${phoneNumber}`,
+    `http://localhost:8081/api/tagging-details/candidate/${phoneNumber}`,
     {
       method: "PUT",
       headers: {
@@ -240,7 +240,7 @@ export const updateTaggingDetailsByVendorCandidateId = async (
   data
 ) => {
   const response = await fetch(
-    `http://localhost:8080/api/tagging-details/vendor-candidate/${phoneNumber}`,
+    `http://localhost:8081/api/tagging-details/vendor-candidate/${phoneNumber}`,
     {
       method: "PUT",
       headers: {
@@ -257,7 +257,7 @@ export const updateTaggingDetailsByVendorCandidateId = async (
 
 export const updateSelectionDetailsByPsId = async (psId, data) => {
   const response = await fetch(
-    `http://localhost:8080/selection-details/put/psid/${psId}`,
+    `http://localhost:8081/selection-details/put/psid/${psId}`,
     {
       method: "PUT",
       headers: {
@@ -277,7 +277,7 @@ export const updateSelectionDetailsByCandidateId = async (
   data
 ) => {
   const response = await fetch(
-    `http://localhost:8080/selection-details/put/candidateId/${phoneNumber}`,
+    `http://localhost:8081/selection-details/put/candidateId/${phoneNumber}`,
     {
       method: "PUT",
       headers: {
@@ -297,7 +297,7 @@ export const updateSelectionDetailsByVendorCandidateId = async (
   data
 ) => {
   const response = await fetch(
-    `http://localhost:8080/selection-details/put/vendorCandidateId/${phoneNumber}`,
+    `http://localhost:8081/selection-details/put/vendorCandidateId/${phoneNumber}`,
     {
       method: "PUT",
       headers: {
@@ -313,7 +313,7 @@ export const updateSelectionDetailsByVendorCandidateId = async (
 };
 
 export const fetchLobs = async () => {
-  const response = await fetch("http://localhost:8080/users/lobs");
+  const response = await fetch("http://localhost:8081/users/lobs");
   if (!response.ok) {
     throw new Error("Failed to fetch LOBs");
   }
@@ -321,7 +321,7 @@ export const fetchLobs = async () => {
 };
 
 export const fetchLob = async (lobId) => {
-  const response = await fetch("https://localhost:8080/users/lob/" + lobId);
+  const response = await fetch("https://localhost:8081/users/lob/" + lobId);
   if (!response.ok) {
     throw new Error("Failed to fetch lob");
   }
@@ -329,7 +329,7 @@ export const fetchLob = async (lobId) => {
 };
 
 export const fetchSubLobs = async (lobId) => {
-  const response = await fetch(`http://localhost:8080/users/sublobs/${lobId}`);
+  const response = await fetch(`http://localhost:8081/users/sublobs/${lobId}`);
   if (!response.ok) {
     throw new Error("Failed to fetch SubLOBs");
   }
@@ -338,7 +338,7 @@ export const fetchSubLobs = async (lobId) => {
 
 export const fetchSubLob = async (subLobId) => {
   const response = await fetch(
-    `http://localhost:8080/users/sublob/${subLobId}`
+    `http://localhost:8081/users/sublob/${subLobId}`
   );
   if (!response.ok) {
     throw new Error("Failed to fetch sublob by Id");
@@ -353,7 +353,7 @@ export const fetchEmployeeCandidatesBySelections = async (
 ) => {
   const validPage = Math.max(0, page);
   const response = await fetch(
-    `http://localhost:8080/selection-details/api/employee-candidates?createdBy=${createdBy}&page=${validPage}&size=${size}`
+    `http://localhost:8081/selection-details/api/employee-candidates?createdBy=${createdBy}&page=${validPage}&size=${size}`
   );
   if (!response.ok) {
     throw new Error("Failed to fetch employee candidates");
@@ -363,7 +363,7 @@ export const fetchEmployeeCandidatesBySelections = async (
 
 export const getEmployeeCandidateByCtool = async (ctool) => {
   const response = await fetch(
-    `http://localhost:8080/employees/onboarding-status?status=${ctool}`
+    `http://localhost:8081/employees/onboarding-status?status=${ctool}`
   );
   if (response.ok) {
     return response.json();
@@ -373,7 +373,7 @@ export const getEmployeeCandidateByCtool = async (ctool) => {
 
 export const getEmployeeCandidateByBgv = async (bgv) => {
   const response = await fetch(
-    `http://localhost:8080/employees/bgv-status?status=${bgv}`
+    `http://localhost:8081/employees/bgv-status?status=${bgv}`
   );
   if (response.ok) {
     return response.json();
@@ -383,7 +383,7 @@ export const getEmployeeCandidateByBgv = async (bgv) => {
 
 export const getHsbcRoles = async () => {
   const response = await fetch(
-    `http://localhost:8080/hsbc-roles`
+    `http://localhost:8081/hsbc-roles`
   );
   if (response.ok) {
     return response.json();
@@ -393,7 +393,7 @@ export const getHsbcRoles = async () => {
 
 export const getHsbcRolesById = async (ref) => {
   const response = await fetch(
-    `http://localhost:8080/hsbc-roles/${ref}`
+    `http://localhost:8081/hsbc-roles/${ref}`
   );
   if (response.ok) {
     return response.json();
@@ -403,7 +403,7 @@ export const getHsbcRolesById = async (ref) => {
 
 export const getEvidenceBySelectionId = async (selectionId) => {
   const response = await fetch(
-    `http://localhost:8080/evidence/selectionId/${selectionId}`
+    `http://localhost:8081/evidence/selectionId/${selectionId}`
   );
   if (response.ok) {
     return response.json();

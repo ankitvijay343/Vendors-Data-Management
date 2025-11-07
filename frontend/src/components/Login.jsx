@@ -29,14 +29,14 @@ const Login = () => {
 
   const sendOtp = async () => {
     try {
-      const response = await fetch(`http://localhost:8080/employees/${form.username}`);
+      const response = await fetch(`http://localhost:8081/employees/${form.username}`);
       if (!response.ok) throw new Error("Invalid PSID");
 
       const data = await response.json();
       // const email=data.mailID;
       const email = "adityasonakiya29@gmail.com";
 
-      const otpResponse = await fetch("http://localhost:8080/api/send-otp", {
+      const otpResponse = await fetch("http://localhost:8081/api/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -58,7 +58,7 @@ const Login = () => {
     const errors = validate();
     if (Object.keys(errors).length === 0) {
       try {
-        const response = await fetch("http://localhost:8080/api/verify-otp", {
+        const response = await fetch("http://localhost:8081/api/verify-otp", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ psid: form.username, otp: form.otp }),
